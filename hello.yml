@@ -1,0 +1,6 @@
+- hosts: all              # run on every host in the inventory
+  gather_facts: false     # skip collecting machine info, faster
+  tasks:
+    - name: Say hello
+      debug:
+        msg: "hello from AWX on {{ inventory_hostname }}"
