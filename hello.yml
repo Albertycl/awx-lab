@@ -1,6 +1,8 @@
 - hosts: all              # run on every host in the inventory
-  gather_facts: false     # skip collecting machine info, faster
+  gather_facts: false     # skip collecting machine info
   tasks:
     - name: Say hello
       debug:
         msg: "hello from AWX on {{ inventory_hostname }}"
+    - name: Test the SSH login
+      ping:               # really logs in to the host, changes nothing
